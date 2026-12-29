@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIForge — Local API Workspace</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">⬡</div><div><strong>APIForge</strong><small>LOCAL WORKSPACE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav><button data-page="request" class="active"><span>↔</span> Request builder</button><button data-page="history"><span>◷</span> Run history</button><button data-page="monitors"><span>⌁</span> Monitors</button></nav>
+  <div class="nav-label mock-label">MOCK ENDPOINTS</div>
+  <div class="mock-list">
+    <button data-mock="/mock/health" data-status="200"><span class="method get">GET</span> Health check</button>
+    <button data-mock="/mock/items" data-status="200"><span class="method get">GET</span> List items</button>
+    <button data-mock="/mock/echo" data-status="200" data-method="POST"><span class="method post">POST</span> Echo payload</button>
+    <button data-mock="/mock/error" data-status="503"><span class="method get">GET</span> Server error</button>
+    <button data-mock="/mock/slow" data-status="200"><span class="method get">GET</span> Slow response</button>
+  </div>
+  <div class="sidebar-footer"><span class="dot"></span> Local environment<br><small>Mock-first · v0.1.0</small></div>
+</aside>
+<main>
+  <header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><span id="crumb-page">Request builder</span></div><div class="local-pill"><span class="dot"></span> Local only</div></header>
+  <div class="content">
+    <section id="request" class="page">
+      <div class="title-row"><div><h1>Request builder</h1><p>Send a request, verify the response, and turn it into a recurring check.</p></div><button class="outline" id="clear">Reset</button></div>
+      <div class="panel request-panel">
+        <div class="request-line"><select id="method" aria-label="HTTP method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select><input id="url" aria-label="Request URL" value="/mock/health" placeholder="/mock/health"><button class="primary" id="send">Send request <span>→</span></button></div>
+        <div class="tabs" role="tablist"><button data-tab="body" class="selected">Body</button><button data-tab="headers">Headers</button><button data-tab="assertions">Assertions</button></div>
+        <div class="tab-body" id="body"><label for="request-body">Request body <span>JSON or text</span></label><textarea id="request-body" placeholder='{"name":"Demo item"}' rows="5" spellcheck="false"></textarea></div>
+        <div class="tab-body hidden" id="headers"><label for="request-headers">Request headers <span>Accept, Content-Type, X-Test-Id</span></label><textarea id="request-headers" rows="5" spellcheck="false">{"Content-Type":"application/json"}</textarea></div>
+        <div class="tab-body hidden" id="assertions"><div class="fields"><label>Expected HTTP status<input id="expected" type="number" min="100" max="599" value="200"></label><label>Maximum latency (ms)<input id="latency" type="number" min="1" max="30000" value="1000"></label><label>Body contains (optional)<input id="contains" placeholder="ok"></label></div><p class="hint">Each run verifies status, latency and an optional text match.</p></div>
+      </div>
+      <div class="panel response-panel">
+        <div class="panel-title"><h2>Response</h2><div id="response-metrics" class="metrics"></div></div>
+        <div id="response-empty" class="empty"><div class="empty-symbol">↔</div><strong>Ready for your first request</strong><p>Choose a mock endpoint or enter an authorized URL, then select Send request.</p></div>
+        <div id="response-content" class="hidden"><div id="response-error" class="error hidden"></div><div class="response-grid"><div><div class="section-label">RESPONSE BODY</div><pre id="response-body"></pre></div><div><div class="section-label">ASSERTIONS</div><div id="checks"></div><button id="monitor-from-request" class="outline" style="margin-top:16px">Create monitor</button></div></div></div>
+      </div>
+    </section>
+    <section id="history" class="page hidden"><div class="title-row"><div><h1>Run history</h1><p>Review your most recent 100 executions and their assertion outcomes.</p></div><button class="outline" id="refresh-history">Refresh</button></div><div class="stats" id="stats"></div><div class="panel table-wrap"><table><thead><tr><th>Request</th><th>Status</th><th>Latency</th><th>Result</th><th>Source</th><th>Time</th></tr></thead><tbody id="history-rows"></tbody></table></div></section>
+    <section id="monitors" class="page hidden"><div class="title-row"><div><h1>Monitors</h1><p>Run recurring checks while the local server is running.</p></div><button class="outline" id="refresh-monitors">Refresh</button></div>
+      <div class="panel monitor-form"><h2>New monitor</h2><div class="fields"><label>Name<input id="monitor-name" placeholder="Health check"></label><label>GET URL<input id="monitor-url" value="/mock/health"></label><label>Interval (seconds)<input id="monitor-interval" type="number" min="30" value="60"></label><label>Expected status<input id="monitor-status" type="number" value="200"></label><label>Maximum latency (ms)<input id="monitor-latency" type="number" value="1000"></label><label>Body contains<input id="monitor-contains" placeholder="Optional"></label></div><button id="add-monitor" class="primary">Create monitor</button></div>
+      <div class="panel table-wrap"><table><thead><tr><th>Name / endpoint</th><th>Interval</th><th>Status</th><th>Last run</th><th>Actions</th></tr></thead><tbody id="monitor-rows"></tbody></table></div></section>
+    <div id="toast" role="status" class="toast hidden"></div>
+  </div>
+</main>
+</div><script src="/app.js"></script>
+</body></html>
